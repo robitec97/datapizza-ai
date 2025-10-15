@@ -1,5 +1,6 @@
 import inspect
 from collections.abc import Callable
+from copy import deepcopy
 from functools import wraps
 from types import MethodType
 from typing import Any
@@ -65,6 +66,22 @@ class Tool:
             raise ValueError("Function not set")
 
         return self.func(*args, **kwargs)
+
+    def __deepcopy__(self, memo):
+        if id(self) in memo:
+            return memo[id(self)]
+
+        clone = self.__class__.__new__(self.__class__)
+        memo[id(self)] = clone
+
+        # Preserve the callable reference without attempting to copy the bound instance
+        for attr, value in self.__dict__.items():
+            if attr in {"func", "__wrapped__"}:
+                setattr(clone, attr, value)
+            else:
+                setattr(clone, attr, deepcopy(value, memo))
+
+        return clone
 
     def __get__(self, instance, owner=None):
         if instance is None:
