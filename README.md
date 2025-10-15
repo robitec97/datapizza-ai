@@ -98,6 +98,7 @@ pip install datapizza-ai
 pip install datapizza-ai-clients-openai
 pip install datapizza-ai-clients-google
 pip install datapizza-ai-clients-anthropic
+pip install datapizza-ai-clients-openrouter
 ```
 
 ### Start with Agent

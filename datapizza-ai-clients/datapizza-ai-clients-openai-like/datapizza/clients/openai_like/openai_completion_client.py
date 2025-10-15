@@ -36,6 +36,7 @@ class OpenAILikeClient(Client):
         temperature: float | None = None,
         cache: Cache | None = None,
         base_url: str | httpx.URL | None = None,
+        default_headers: dict[str, str] | None = None,
     ):
         if temperature and not 0 <= temperature <= 2:
             raise ValueError("Temperature must be between 0 and 2")
@@ -49,16 +50,25 @@ class OpenAILikeClient(Client):
 
         self.base_url = base_url
         self.api_key = api_key
+        self.default_headers = default_headers
         self.memory_adapter = OpenAILikeMemoryAdapter()
         self._set_client()
 
     def _set_client(self):
         if not self.client:
-            self.client = OpenAI(api_key=self.api_key, base_url=self.base_url)
+            self.client = OpenAI(
+                api_key=self.api_key,
+                base_url=self.base_url,
+                default_headers=self.default_headers,
+            )
 
     def _set_a_client(self):
         if not self.a_client:
-            self.a_client = AsyncOpenAI(api_key=self.api_key, base_url=self.base_url)
+            self.a_client = AsyncOpenAI(
+                api_key=self.api_key,
+                base_url=self.base_url,
+                default_headers=self.default_headers,
+            )
 
     def _response_to_client_response(
         self, response, tool_map: dict[str, Tool] | None

@@ -22,6 +22,7 @@ classifiers = [
 dependencies = [
     "datapizza-ai-core>=0.0.1",
     "datapizza-ai-clients-openai>=0.0.1",
+    "datapizza-ai-clients-openrouter>=0.0.1",
     "datapizza-ai-embedders-openai>=0.0.1",
     "datapizza-ai-vectorstores-qdrant>=0.0.1",
 ]
@@ -46,6 +47,7 @@ members = [
     "datapizza-ai-clients/datapizza-ai-clients-mistral",
     "datapizza-ai-clients/datapizza-ai-clients-openai",
     "datapizza-ai-clients/datapizza-ai-clients-openai-like",
+    "datapizza-ai-clients/datapizza-ai-clients-openrouter",
     
     # Embedders
     "datapizza-ai-embedders/cohere",
@@ -79,6 +81,7 @@ datapizza-ai-clients-google = {workspace = true}
 datapizza-ai-clients-mistral = {workspace = true}
 datapizza-ai-clients-openai = {workspace = true}
 datapizza-ai-clients-openai-like = {workspace = true}
+datapizza-ai-clients-openrouter = {workspace = true}
 
 # Embedders
 datapizza-ai-embedders-cohere = {workspace = true}
